@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GASIMA STORE TEAM SYSTEM</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+content:'';
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top left,#7b00ff55,transparent 30%),
+radial-gradient(circle at bottom right,#ff007755,transparent 30%),
+#050505;
+z-index:-2;
+}
+
+/* PARTICLES */
+
+.particles{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-1;
+}
+
+.particles span{
+position:absolute;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+animation:float linear infinite;
+opacity:.5;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) scale(0);
+}
+100%{
+transform:translateY(-10vh) scale(1);
+}
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:16px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.45);
+backdrop-filter:blur(15px);
+z-index:999;
+border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.logo{
+font-size:28px;
+font-weight:900;
+background:linear-gradient(90deg,#ff00d4,#7b00ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:.3s;
+font-size:14px;
+}
+
+nav ul li a:hover{
+color:#ff00d4;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:120px 8%;
+}
+
+.hero h1{
+font-size:65px;
+font-weight:900;
+line-height:1.1;
+margin-bottom:20px;
+background:linear-gradient(90deg,#fff,#ff00d4);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:18px;
+line-height:1.9;
+color:#ddd;
+max-width:850px;
+margin:auto;
+}
+
+.scroll-box{
+margin-top:35px;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:18px;
+}
+
+.scroll-text{
+font-size:16px;
+color:#ffb3ef;
+animation:updown 2s infinite;
+font-weight:600;
+letter-spacing:.5px;
+}
+
+@keyframes updown{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(10px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
+
+.btn{
+display:inline-block;
+padding:16px 40px;
+border-radius:50px;
+background:linear-gradient(90deg,#ff00d4,#7b00ff);
+text-decoration:none;
+color:white;
+font-weight:700;
+transition:.4s;
+box-shadow:0 0 25px #ff00d4aa;
+}
+
+.btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 40px #ff00d4;
+}
+
+/* SECTION */
+
+section{
+padding:90px 7%;
+}
+
+.title{
+text-align:center;
+font-size:45px;
+margin-bottom:70px;
+font-weight:900;
+background:linear-gradient(90deg,#ff00d4,#7b00ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.1);
+border-radius:30px;
+padding:35px;
+transition:.4s;
+position:relative;
+overflow:hidden;
+backdrop-filter:blur(12px);
+}
+
+.card::before{
+content:'';
+position:absolute;
+width:120%;
+height:120%;
+background:linear-gradient(45deg,transparent,#ff00d433,transparent);
+top:-120%;
+left:-120%;
+transform:rotate(25deg);
+transition:.8s;
+}
+
+.card:hover::before{
+top:100%;
+left:100%;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 30px #7b00ff55;
+}
+
+.card h3{
+font-size:28px;
+margin-bottom:15px;
+color:#ff00d4;
+}
+
+.card p{
+line-height:1.9;
+color:#ddd;
+font-size:15px;
+}
+
+.percent{
+margin-top:25px;
+padding:15px;
+border-radius:20px;
+background:rgba(255,255,255,.07);
+border:1px solid rgba(255,255,255,.1);
+}
+
+.percent h2{
+font-size:40px;
+color:#ff00d4;
+}
+
+/* PORTFOLIO */
+
+.portfolio{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.port{
+height:220px;
+border-radius:25px;
+background:linear-gradient(135deg,#151515,#2d0047);
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+font-size:24px;
+font-weight:700;
+transition:.4s;
+border:1px solid rgba(255,255,255,.1);
+}
+
+.port:hover{
+transform:scale(1.03);
+box-shadow:0 0 30px #ff00d4;
+}
+
+/* JOIN */
+
+.join-box{
+text-align:center;
+max-width:900px;
+margin:auto;
+}
+
+.join-box p{
+line-height:1.9;
+font-size:17px;
+color:#ddd;
+margin-bottom:35px;
+}
+
+.open-btn{
+padding:18px 45px;
+border:none;
+border-radius:50px;
+background:linear-gradient(90deg,#ff00d4,#7b00ff);
+font-size:17px;
+font-weight:700;
+color:white;
+cursor:pointer;
+transition:.4s;
+box-shadow:0 0 25px #ff00d4aa;
+}
+
+.open-btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 40px #ff00d4;
+}
+
+/* POPUP */
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.75);
+backdrop-filter:blur(10px);
+display:none;
+justify-content:center;
+align-items:center;
+padding:20px;
+z-index:99999;
+}
+
+.popup-content{
+width:100%;
+max-width:700px;
+background:#111;
+padding:35px;
+border-radius:30px;
+border:1px solid rgba(255,255,255,.1);
+position:relative;
+max-height:90vh;
+overflow:auto;
+box-shadow:0 0 50px #7b00ff66;
+animation:popup .4s ease;
+}
+
+@keyframes popup{
+from{
+transform:scale(.8);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+.popup-content h2{
+text-align:center;
+margin-bottom:30px;
+font-size:35px;
+background:linear-gradient(90deg,#ff00d4,#7b00ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.close-btn{
+position:absolute;
+top:20px;
+right:20px;
+width:40px;
+height:40px;
+border-radius:50%;
+background:#ff0055;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+font-weight:700;
+transition:.3s;
+}
+
+.close-btn:hover{
+transform:rotate(180deg);
+}
+
+/* FORM */
+
+form{
+margin-top:10px;
+}
+
+.input-box{
+margin-bottom:22px;
+}
+
+.input-box label{
+display:block;
+margin-bottom:10px;
+font-weight:600;
+}
+
+.input-box input,
+.input-box textarea,
+.input-box select{
+width:100%;
+padding:16px;
+border:none;
+outline:none;
+border-radius:18px;
+background:rgba(255,255,255,.08);
+color:white;
+font-size:15px;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+.note{
+background:#ff005522;
+padding:18px;
+border-radius:18px;
+line-height:1.8;
+margin-bottom:25px;
+border:1px solid #ff00d4;
+color:#ffd6f5;
+}
+
+button{
+width:100%;
+padding:18px;
+border:none;
+border-radius:50px;
+background:linear-gradient(90deg,#ff00d4,#7b00ff);
+color:white;
+font-size:17px;
+font-weight:700;
+cursor:pointer;
+transition:.4s;
+}
+
+button:hover{
+transform:scale(1.03);
+box-shadow:0 0 30px #ff00d4;
+}
+
+/* FOOTER */
+
+footer{
+padding:35px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,.1);
+color:#aaa;
+margin-top:60px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:42px;
+}
+
+.hero p{
+font-size:16px;
+}
+
+nav ul{
+display:none;
+}
+
+.title{
+font-size:35px;
+}
+
+.popup-content{
+padding:25px;
+border-radius:25px;
+}
+
+.popup-content h2{
+font-size:28px;
+}
+
+.scroll-text{
+font-size:14px;
+text-align:center;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="particles" id="particles"></div>
+
+<nav>
+
+<div class="logo">GASIMA STORE</div>
+
+<ul>
+<li><a href="#team">Team</a></li>
+<li><a href="#portfolio">Portfolio</a></li>
+<li><a href="#join">Daftar</a></li>
+</ul>
+
+</nav>
+
+<section class="hero">
+
+<div>
+
+<h1>GASIMA STORE<br>TEAM SYSTEM</h1>
+
+<p>
+
+Selamat datang di GASIMA STORE 🚀<br><br>
+
+Sistem team profesional Roblox builder & promotion.
+Di sini kamu bisa menjadi Team Builder atau Team Cliper Promosi
+dengan sistem pembagian hasil profesional dan kerja team yang jelas.
+
+</p>
+
+<div class="scroll-box">
+
+<p class="scroll-text">
+⬇ Scroll ke bawah dulu untuk memahami sistem kerja team GASIMA STORE
+</p>
+
+<a href="#team" class="btn">
+LIHAT PENJELASAN TEAM 🚀
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="team">
+
+<h2 class="title">SISTEM TEAM GASIMA</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>🎬 TEAM CLIPER / PROMOSI</h3>
+
+<p>
+
+Sebagai Team Promosi tugas kamu membantu mempromosikan jasa GASIMA STORE.
+Contohnya membuat video TikTok cinematic map,
+upload showcase map Roblox,
+membuat video edit,
+membantu branding,
+dan mencari client baru.<br><br>
+
+Cocok untuk yang suka edit video,
+konten creator,
+TikTok,
+dan promosi sosial media.
+
+</p>
+
+<div class="percent">
+
+<h2>20%</h2>
+
+<p>Komisi dari setiap transaksi yang berhasil masuk dari promosi kamu.</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>🛠 TEAM BUILDER</h3>
+
+<p>
+
+Sebagai Team Builder tugas kamu membantu pengerjaan project client.
+Mulai dari build map Roblox,
+pulau apung,
+club,
+hangout,
+tower,
+script system,
+hingga asset 3D.<br><br>
+
+Builder adalah team eksekutor utama yang mengerjakan pesanan client secara langsung.
+
+</p>
+
+<div class="percent">
+
+<h2>40%</h2>
+
+<p>Pembagian hasil untuk Team Builder dari setiap project.</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>🏢 SISTEM PT</h3>
+
+<p>
+
+Sistem GASIMA STORE menggunakan pembagian hasil profesional:
+40% untuk Builder,
+20% untuk Team Promosi,
+dan 40% untuk PT / Management guna pengembangan project,
+iklan,
+dan sistem GASIMA STORE.
+
+</p>
+
+<div class="percent">
+
+<h2>40%</h2>
+
+<p>Untuk management dan pengembangan GASIMA STORE.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="portfolio">
+
+<h2 class="title">PORTFOLIO & JASA</h2>
+
+<div class="portfolio">
+
+<div class="port">🌌 BUILD MAP</div>
+<div class="port">🏝 FLOATING ISLAND</div>
+<div class="port">🎧 CLUB & HANGOUT</div>
+<div class="port">🗼 TOWER BUILD</div>
+<div class="port">⚡ SCRIPT SYSTEM</div>
+<div class="port">🧊 ASSET 3D</div>
+<div class="port">🌐 WEB STORE</div>
+<div class="port">💼 WEBSITE PORTFOLIO</div>
+
+</div>
+
+</section>
+
+<section id="join">
+
+<h2 class="title">PENDAFTARAN TEAM</h2>
+
+<div class="join-box">
+
+<p>
+
+Jika sudah memahami sistem kerja Team Builder maupun Team Promosi,
+silahkan lanjut daftar untuk bergabung bersama GASIMA STORE 🚀
+
+</p>
+
+<button onclick="openForm()" class="open-btn">
+DAFTAR SEKARANG 🔥
+</button>
+
+</div>
+
+</section>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+<div class="popup-content">
+
+<div class="close-btn" onclick="closeForm()">
+✕
+</div>
+
+<h2>FORM GABUNG TEAM</h2>
+
+<form id="formJoin">
+
+<div class="input-box">
+<label>Nama Lengkap</label>
+<input type="text" id="nama" required>
+</div>
+
+<div class="input-box">
+<label>Umur</label>
+<input type="number" id="umur" required>
+</div>
+
+<div class="input-box">
+<label>Asal Kota</label>
+<input type="text" id="kota" required>
+</div>
+
+<div class="input-box">
+<label>Nomor Orang Terdekat</label>
+<input type="number" id="nomor" required>
+</div>
+
+<div class="input-box">
+<label>Pilih Team</label>
+
+<select id="teamSelect">
+<option>Team Cliper / Promosi</option>
+<option>Team Builder</option>
+</select>
+
+</div>
+
+<div class="input-box">
+<label>Keahlian / Pengalaman</label>
+<textarea id="pesan"></textarea>
+</div>
+
+<div class="note">
+
+⚠ Setelah mengirim formulir ini wajib mengirim
+1 foto anda untuk keamanan PT dan validasi data.
+
+</div>
+
+<button type="submit">
+KIRIM FORMULIR 🚀
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 GASIMA STORE — Professional Team System
+</footer>
+
+<script>
+
+/* PARTICLES */
+
+const particles = document.getElementById("particles");
+
+for(let i=0;i<70;i++){
+
+let span = document.createElement("span");
+
+span.style.left = Math.random()*100 + "%";
+span.style.top = Math.random()*100 + "%";
+span.style.animationDuration = (Math.random()*10+5)+"s";
+span.style.opacity = Math.random();
+
+particles.appendChild(span);
+
+}
+
+/* POPUP */
+
+function openForm(){
+
+document.getElementById("popup").style.display="flex";
+
+}
+
+function closeForm(){
+
+document.getElementById("popup").style.display="none";
+
+}
+
+window.onclick = function(e){
+
+let popup = document.getElementById("popup");
+
+if(e.target == popup){
+
+popup.style.display="none";
+
+}
+
+}
+
+/* FORM WA */
+
+document.getElementById("formJoin")
+.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let nama = document.getElementById("nama").value;
+let umur = document.getElementById("umur").value;
+let kota = document.getElementById("kota").value;
+let nomor = document.getElementById("nomor").value;
+let team = document.getElementById("teamSelect").value;
+let pesan = document.getElementById("pesan").value;
+
+let text =
+`Halo GASIMA STORE 🚀
+
+Saya ingin gabung team GASIMA STORE
+
+📌 Nama : ${nama}
+📌 Umur : ${umur}
+📌 Askot : ${kota}
+📌 Nomor Orang Terdekat : ${nomor}
+📌 Team : ${team}
+
+📝 Keahlian :
+${pesan}
+
+Saya siap mengirim 1 foto untuk keamanan PT`;
+
+let wa =
+`https://wa.me/6287812445345?text=${encodeURIComponent(text)}`;
+
+window.open(wa,'_blank');
+
+});
+
+</script>
+
+</body>
+</html>
